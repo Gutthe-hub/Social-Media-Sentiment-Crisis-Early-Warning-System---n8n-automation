@@ -1,0 +1,36 @@
+The basic concept is simple: every 10 minutes, the system wakes up, checks for the latest YouTube comments, and then determines whether there is a need to panic.
+
+Workflow Node Design
+
+Automatic Trigger
+The workflow runs autonomously every 10 minutes,
+requiring no manual intervention.
+
+Database Check
+Before retrieving data, the system checks Google Sheets
+to identify which comments have already been processed.
+
+Fetch YouTube Comments
+The system retrieves the 10 most recent comments from the Kompas TV channel
+via the YouTube Data API v3 and processes them individually.
+
+Filter New Comments
+Only comments not yet present in the database proceed
+to the next stage; existing entries are skipped.
+
+AI Analysis
+Each new comment is sent to Groq AI for analysis—
+covering anger scores, sentiment, topics, summaries,
+and even draft replies, if necessary.
+
+Save to Google Sheets
+Analysis results are stored as an archive
+for the PR team to use in their evaluations.
+
+Crisis Level Assessment
+Score ≥ 8 → enters the crisis workflow
+Score < 8 → enters the safe workflow
+
+Discord Notifications
+Crisis → detailed alert + AI-generated draft reply
+Safe → a brief confirmation that the system is running
